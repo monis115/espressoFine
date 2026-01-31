@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESPRESSO FINO — ABQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f5f5;
+            --cream: #FAF3E0;
+            --terracotta: #C45C26;
+            --olive: #4A5D23;
+            --font-display: 'Bebas Neue', sans-serif;
+            --font-mono: 'Space Mono', monospace;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-mono);
+            background: var(--cream);
+            color: var(--black);
+            cursor: none;
+            overflow-x: hidden;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--terracotta);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s, width 0.3s, height 0.3s, background 0.3s;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor.hover {
+            width: 50px;
+            height: 50px;
+            background: rgba(196, 92, 38, 0.2);
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.8rem;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--white);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero - Full Viewport Takeover */
+        .hero {
+            height: 100vh;
+            background: var(--black);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 5vw;
+            color: var(--cream);
+        }
+
+        .hero-tagline {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0.7;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(4rem, 12vw, 10rem);
+            line-height: 0.9;
+            letter-spacing: -2px;
+        }
+
+        .hero-title span {
+            display: block;
+            color: var(--terracotta);
+        }
+
+        .hero-cta {
+            margin-top: 3rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--cream);
+            text-decoration: none;
+            border: 1px solid var(--cream);
+            padding: 1rem 2rem;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover {
+            background: var(--cream);
+            color: var(--black);
+        }
+
+        .hero-right {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%) contrast(1.1);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-right:hover img {
+            transform: scale(1.05);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: var(--cream);
+            text-transform: uppercase;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-scroll::after {
+            content: '';
+            width: 1px;
+            height: 40px;
+            background: var(--cream);
+            animation: scrollLine 1.5s infinite;
+        }
+
+        @keyframes scrollLine {
+            0% {
+                transform: scaleY(0);
+                transform-origin: top;
+            }
+
+            50% {
+                transform: scaleY(1);
+                transform-origin: top;
+            }
+
+            51% {
+                transform-origin: bottom;
+            }
+
+            100% {
+                transform: scaleY(0);
+                transform-origin: bottom;
+            }
+        }
+
+        /* Bento Grid Section */
+        .bento-section {
+            padding: 8rem 3rem;
+        }
+
+        .bento-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 4rem;
+        }
+
+        .bento-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            line-height: 0.9;
+        }
+
+        .bento-header p {
+            max-width: 300px;
+            font-size: 0.85rem;
+            line-height: 1.8;
+            opacity: 0.7;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 300px);
+            gap: 1.5rem;
+        }
+
+        .bento-item {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .bento-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .bento-item.large {
+            grid-column: span 2;
+        }
+
+        .bento-item.tall {
+            grid-row: span 2;
+        }
+
+        .bento-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bento-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .bento-item .overlay h3 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            letter-spacing: 1px;
+        }
+
+        .bento-item .overlay p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        .bento-item.text-card {
+            background: var(--terracotta);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .bento-item.text-card h3 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bento-item.text-card p {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .bento-item.dark-card {
+            background: var(--black);
+        }
+
+        /* Marquee */
+        .marquee-section {
+            padding: 3rem 0;
+            background: var(--black);
+            overflow: hidden;
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-item {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            color: var(--cream);
+            white-space: nowrap;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .marquee-item span {
+            width: 20px;
+            height: 20px;
+            background: var(--terracotta);
+            border-radius: 50%;
+        }
+
+        /* Reviews - Horizontal Scroll */
+        .reviews-section {
+            padding: 8rem 0;
+            background: var(--olive);
+            overflow: hidden;
+        }
+
+        .reviews-header {
+            padding: 0 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .reviews-header h2 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: var(--cream);
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: 2rem;
+            padding: 0 3rem;
+            animation: slideReviews 30s linear infinite;
+        }
+
+        @keyframes slideReviews {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .review-card {
+            flex-shrink: 0;
+            width: 400px;
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 16px;
+        }
+
+        .review-card blockquote {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .review-card cite {
+            font-style: normal;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Location */
+        .location-section {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .location-image {
+            position: relative;
+        }
+
+        .location-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .location-info {
+            background: var(--black);
+            color: var(--cream);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5rem;
+        }
+
+        .location-info h2 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 3rem;
+        }
+
+        .info-block {
+            margin-bottom: 2.5rem;
+        }
+
+        .info-block label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.5;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .beacon {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .beacon img {
+            width: 24px;
+            filter: hue-rotate(20deg);
+        }
+
+        .beacon span {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--terracotta);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 3rem;
+            background: var(--black);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        footer a {
+            color: var(--terracotta);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+
+            .hero-left {
+                order: 2;
+                padding: 3rem;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .bento-item.tall {
+                grid-row: span 1;
+            }
+
+            .location-section {
+                grid-template-columns: 1fr;
+            }
+
+            .location-image {
+                height: 50vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .bento-item.large {
+                grid-column: span 1;
+            }
+
+            .review-card {
+                width: 300px;
+            }
+
+            body {
+                cursor: auto;
+            }
+
+            .cursor {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">ESPRESSO FINO</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#about">Story</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#location">Visit</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-left">
+            <p class="hero-tagline">Est. 2010 — Albuquerque, NM</p>
+            <h1 class="hero-title">
+                FAIR TRADE
+                <span>ESPRESSO</span>
+            </h1>
+            <a href="#menu" class="hero-cta">
+                Explore Menu →
+            </a>
+        </div>
+        <div class="hero-right">
+            <img src="./348s.jpg" alt="Coffee atmosphere">
+        </div>
+        <div class="hero-scroll">Scroll</div>
+    </section>
+
+    <!-- About Bento Grid -->
+    <section class="bento-section" id="about">
+        <div class="bento-header">
+            <h2>THE<br>CRAFT</h2>
+            <p>Barista-owned and operated. We believe in precision, passion, and the perfect pour.</p>
+        </div>
+        <div class="bento-grid">
+            <div class="bento-item large">
+                <img src="./a1c.jpg" alt="Barista at work">
+                <div class="overlay">
+                    <h3>BARISTA OWNED</h3>
+                    <p>Crafted with intention since 2010</p>
+                </div>
+            </div>
+            <div class="bento-item text-card">
+                <h3>ORGANIC</h3>
+                <p>Certified fair trade beans from the world's finest growers.</p>
+            </div>
+            <div class="bento-item tall dark-card">
+                <img src="./a4.jpg" alt="Coffee details">
+            </div>
+            <div class="bento-item" id="menu">
+                <img src="./a2.jpg" alt="Latte art">
+                <div class="overlay">
+                    <h3>THE MENU</h3>
+                    <p>Espresso • Latte • Cappuccino • Pour Over</p>
+                </div>
+            </div>
+            <div class="bento-item text-card" style="background: var(--black);">
+                <h3>DAILY ROAST</h3>
+                <p>Locally roasted beans, rotating seasonal blends.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <section class="marquee-section">
+        <div class="marquee-track">
+            <div class="marquee-item"><span></span> ESPRESSO</div>
+            <div class="marquee-item"><span></span> CAPPUCCINO</div>
+            <div class="marquee-item"><span></span> LATTE</div>
+            <div class="marquee-item"><span></span> POUR OVER</div>
+            <div class="marquee-item"><span></span> ESPRESSO</div>
+            <div class="marquee-item"><span></span> CAPPUCCINO</div>
+            <div class="marquee-item"><span></span> LATTE</div>
+            <div class="marquee-item"><span></span> POUR OVER</div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-header">
+            <h2>WORDS FROM<br>THE CROWD</h2>
+        </div>
+        <div class="reviews-track">
+            <div class="review-card">
+                <blockquote>"I've officially reached the end of my search for the best espresso in the city. Done. It's
+                    right here."</blockquote>
+                <cite>— Danielle D.</cite>
+            </div>
+            <div class="review-card">
+                <blockquote>"The owner Greg really cares about crafting the best espresso. No pretentiousness here. Best
+                    coffee in ABQ!"</blockquote>
+                <cite>— Pat Z.</cite>
+            </div>
+            <div class="review-card">
+                <blockquote>"Native Seattlite's seal of approval 100%. Reminded me of home."</blockquote>
+                <cite>— Teresa P.</cite>
+            </div>
+            <div class="review-card">
+                <blockquote>"One of the city's most enjoyable coffee bars."</blockquote>
+                <cite>— Food & Wine</cite>
+            </div>
+            <div class="review-card">
+                <blockquote>"I've officially reached the end of my search for the best espresso in the city. Done. It's
+                    right here."</blockquote>
+                <cite>— Danielle D.</cite>
+            </div>
+            <div class="review-card">
+                <blockquote>"The owner Greg really cares about crafting the best espresso. No pretentiousness here. Best
+                    coffee in ABQ!"</blockquote>
+                <cite>— Pat Z.</cite>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="location-section" id="location">
+        <div class="location-image">
+            <img src="./a5.jpg" alt="Espresso Fino interior">
+        </div>
+        <div class="location-info">
+            <h2>FIND<br>US</h2>
+            <div class="info-block">
+                <label>Address</label>
+                <p>222 Gold Avenue SW<br>Albuquerque, NM 87102<br>(Between 2nd & 3rd)</p>
+            </div>
+            <div class="info-block">
+                <label>Hours</label>
+                <p>Monday — Friday: 7AM – 4PM<br>Weekends: 8AM – Noon</p>
+            </div>
+            <div class="beacon">
+                <img src="./tr.gif" alt="Beacon">
+                <span>We're Open</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 ESPRESSO FINO — <a href="#">COFFEE APOTHECARY</a></p>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('a, button, .bento-item').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Parallax Effect on Hero Image
+        const heroImg = document.querySelector('.hero-right img');
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY < window.innerHeight) {
+                heroImg.style.transform = `translateY(${scrollY * 0.2}px) scale(1.05)`;
+            }
+        });
+    </script>
+</body>
+
+</html>
